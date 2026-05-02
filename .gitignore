@@ -1,0 +1,25 @@
+# Swift build artifacts
+.build/
+.swiftpm/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+*.mode1v3
+*.mode2v3
+
+# Generated puzzle data (re-generate with: swift run PuzzleGen generate)
+Output/
+FindTheFlow/FindTheFlow/Resources/puzzles.json
+
+# macOS
+.DS_Store
+
+# Editor / tool local state
+.vscode/
+.claude/

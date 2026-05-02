@@ -1,0 +1,46 @@
+# project.yml — XcodeGen configuration for FindTheFlow
+#
+# Usage (on Mac):
+#   brew install xcodegen
+#   cd FindTheFlow
+#   xcodegen generate
+#
+# The generated .xcodeproj can then be opened in Xcode.
+# Make sure puzzles.json is placed at FindTheFlow/Resources/puzzles.json
+# before building (copy from ../Output/puzzles.json after running the generator).
+
+name: FindTheFlow
+
+options:
+  bundleIdPrefix: com.findtheflow
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+packages:
+  PuzzleCore:
+    path: ../   # Local Swift Package at the repo root
+
+targets:
+  FindTheFlow:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: FindTheFlow
+        excludes:
+          - Resources   # Resources listed separately below
+    resources:
+      - path: FindTheFlow/Resources
+    dependencies:
+      - package: PuzzleCore
+        product: PuzzleCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.findtheflow.app
+        SWIFT_VERSION: "5.9"
+        DEVELOPMENT_TEAM: ""
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: FindTheFlow/Info.plist
